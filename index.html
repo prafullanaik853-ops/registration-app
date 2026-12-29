@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Registration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Student registration</h1>
+  <form id="regForm" action="submit.php" method="post" novalidate>
+    <label>Full name <input name="name" required maxlength="60"></label>
+    <label>Email <input type="email" name="email" required></label>
+    <label>Mobile number <input type="tel" name="phone" required pattern="[6-9][0-9]{9}" placeholder="10 digits"></label>
+    <label>Date of birth <input type="date" name="dob" required></label>
+    <fieldset>
+      <legend>Gender</legend>
+      <label><input type="radio" name="gender" value="Female" required> Female</label>
+      <label><input type="radio" name="gender" value="Male"> Male</label>
+      <label><input type="radio" name="gender" value="Other"> Other</label>
+    </fieldset>
+    <label>Course
+      <select name="course" required>
+        <option value="">Select a course</option>
+        <option>BCA</option><option>MCA</option><option>B.Tech</option><option>M.Tech</option>
+      </select>
+    </label>
+    <label>Address <textarea name="address" rows="3" required maxlength="200"></textarea></label>
+    <p id="error" role="alert"></p>
+    <button type="submit">Register</button>
+  </form>
+
+  <section id="result" hidden>
+    <h2>Registration successful</h2>
+    <p>Registration ID: <strong id="regId"></strong></p>
+    <table><tbody id="details"></tbody></table>
+    <button type="button" id="print">Print</button>
+    <button type="button" id="again">Register another</button>
+  </section>
+</main>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
